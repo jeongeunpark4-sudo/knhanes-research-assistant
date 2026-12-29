@@ -1,0 +1,11 @@
+# Locally collected journal articles and incomplete downloads
+/studies/*/papers/*.pdf
+/studies/*/papers/*.part
+
+# Survey microdata and local credentials
+/studies/*/data/
+/studies/*/raw/
+*.sav
+*.sas7bdat
+*.dta
+.env

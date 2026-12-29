@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>업무배선도 | 국민건강영양조사 연구팀</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f9;color:#18354c;font:15px/1.5 "Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:1020px;margin:auto;padding:20px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,p{margin:0}h1{font-size:26px;letter-spacing:-1px}
+a{color:#116a62;text-decoration:none;font-weight:bold}
+button{font:inherit;border:1px solid #ccd9e0;background:white;color:inherit;border-radius:8px;padding:7px 12px;cursor:pointer}
+button[aria-pressed=true]{background:#fff1e6;color:#a3430c;border-color:#df9460}
+.board{margin:16px 0;background:white;border-radius:18px;border:1px solid #d6e2ea;padding:16px;box-shadow:0 6px 22px #19334f08}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8%;text-align:center;align-items:stretch}
+.design{--ink:#10685f;--fill:#e8f7f3;--edge:#acdcd2}
+.lead{--ink:#193e61;--fill:#eef5fd;--edge:#bbd1e6}
+.paper{--ink:#614592;--fill:#f5f0ff;--edge:#d9c9f4}
+.head{background:var(--ink);color:white;border-radius:9px;padding:9px;font-weight:bold}
+.map{position:relative;margin-top:12px;row-gap:30px;background:linear-gradient(90deg,transparent 31.8%,#edf2f6 31.8% 32%,transparent 32% 68%,#edf2f6 68% 68.2%,transparent 68.2%)}
+.node{grid-area:var(--r)/var(--c);padding:9px 4px;background:var(--fill);color:var(--ink);border:1px solid var(--edge);border-radius:10px;display:grid;align-content:center;line-height:1.45}
+.node small{font-size:13px;margin-top:3px}
+.end{border-radius:40px;background:#203d54;color:white;border:none}
+.wire{position:absolute;transform-origin:left center;height:2px;background:currentColor;color:#55768d;pointer-events:none}
+.wire.back{height:0;border-top:2px dashed #ce5f22;color:#ce5f22;background:none}
+.wire:after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);border-left:7px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.back:after{margin-top:-1px}
+.hide .back{display:none}
+.key{display:flex;gap:16px;font-size:13px;margin:8px 0 0;color:#536e84}
+.key span:last-child{color:#ac480d}
+footer{font-size:13px;color:#4b6075}
+@media(max-width:720px){
+main{padding:10px}.board{padding:9px 5px}.grid{column-gap:6%}.map{background:none}
+.node,.head{font-size:13px;padding:8px 3px}.node small{font-size:11px}
+h1{font-size:22px}nav,.key{font-size:12px}.head{align-content:center}
+}
+@media print{body{background:white;print-color-adjust:exact}nav{display:none}.board{box-shadow:none}main{padding:0}}
+</style>
+<main>
+ <header><h1>연구팀 업무배선도</h1>
+ <nav><a href="조직도.html">조직도</a><button id="toggle" aria-pressed="true">수정 경로 숨기기</button><button onclick="window.print()">인쇄</button></nav></header>
+ <div class="key"><span>━━▶ 업무 지시·결과 전달</span><span>┄┄▶ 수정 요청</span></div>
+ <section class="board" aria-label="전체 연구 의뢰 시 담당자별 업무 흐름">
+  <div class="grid"><div class="head design">연구설계</div><div class="head lead">팀장 리츠코</div><div class="head paper">논문수집</div></div>
+  <div class="grid map">
+   <div id="request" class="node end" style="--r:1;--c:2"><b>사용자 연구 의뢰</b></div>
+   <div id="assign" class="node lead" style="--r:2;--c:2"><b>연구 방향 설정</b><small>범위 결정 · 설계 지시</small></div>
+   <div id="draft" class="node design" style="--r:2;--c:1"><b>자료 적합성 검토</b><small>계획서 · 변수표 · 문헌 검토</small></div>
+   <div id="submit" class="node design" style="--r:3;--c:1"><b>계획안 제출</b><small>조사연도 · 대상 · 분석법</small></div>
+   <div id="review" class="node lead" style="--r:3;--c:2"><b>계획안 검수·확정</b><small>측정 항목과 근거 대조</small></div>
+   <div id="dispatch" class="node lead" style="--r:4;--c:2"><b>분석과 수집 동시 배정</b><small>확정한 계획서 전달</small></div>
+   <div id="analysis" class="node design" style="--r:4;--c:1"><b>복합표본 분석</b><small>표본 선정 · 가중치 적용</small></div>
+   <div id="search" class="node paper" style="--r:4;--c:3"><b>핵심 논문 선정</b><small>검색 · 중복 제거 · 원문 확보</small></div>
+   <div id="results" class="node design" style="--r:5;--c:1"><b>분석 결과 제출</b><small>코드 · 결과표 · 실행 기록</small></div>
+   <div id="papers" class="node paper" style="--r:5;--c:3"><b>원문 검증·제출</b><small>PDF · 논문 목록 · 검색 기록</small></div>
+   <div id="verify" class="node lead" style="--r:5;--c:2"><b>결과·논문 검수</b><small>수치 검산 · 원문 대조</small></div>
+   <div id="order" class="node lead" style="--r:6;--c:2"><b>원고 작성 지시</b><small>검수한 결과와 목록 전달</small></div>
+   <div id="write" class="node design" style="--r:6;--c:1"><b>논문 초안 작성</b><small>분석 결과와 선행연구 반영</small></div>
+   <div id="manuscript" class="node design" style="--r:7;--c:1"><b>원고 제출</b><small>본문 · 표 · 참고문헌</small></div>
+   <div id="final" class="node lead" style="--r:7;--c:2"><b>최종 검수</b><small>계획 · 결과 · 인용 일치 확인</small></div>
+   <div id="report" class="node end" style="--r:8;--c:2"><b>사용자에게 최종 보고</b></div>
+  </div>
+ </section>
+ <footer><p>수정 요청을 받은 담당자는 수정본을 다시 제출하고, 리츠코가 재검수합니다.</p><p>원자료가 없으면 분석 코드와 빈 결과표, 서론·방법 초안까지 준비합니다.</p></footer>
+</main>
+<script>
+const map = document.querySelector('.map');
+const toggle = document.getElementById('toggle');
+const connections = [
+ ['request','assign'],['assign','draft'],['draft','submit'],['submit','review',true],
+ ['review','dispatch'],['dispatch','analysis'],['dispatch','search'],
+ ['analysis','results'],['search','papers'],['results','verify',true],['papers','verify',true],
+ ['verify','order'],['order','write'],['write','manuscript'],['manuscript','final',true],['final','report']
+];
+function connect(start,end,reverse=false){
+ const a=document.getElementById(start), b=document.getElementById(end);
+ const vertical=a.offsetLeft===b.offsetLeft;
+ const forward=vertical || a.offsetLeft<b.offsetLeft;
+ const line=document.createElement('span');
+ line.className=reverse?'wire back':'wire';
+ const gap=vertical?b.offsetTop-a.offsetTop-a.offsetHeight:Math.abs(b.offsetLeft-a.offsetLeft)-a.offsetWidth;
+ line.style.width=gap+'px';
+ line.style.left=(a.offsetLeft+(vertical?a.offsetWidth/2:forward?a.offsetWidth:0))+'px';
+ line.style.top=(a.offsetTop+(vertical?a.offsetHeight:a.offsetHeight*(reverse?.68:.42)))+'px';
+ line.style.transform=vertical?'rotate(90deg)':forward?'none':'rotate(180deg)';
+ map.append(line);
+}
+function draw(){
+ map.querySelectorAll('.wire').forEach(line=>line.remove());
+ for(const [from,to,review] of connections){
+   connect(from,to);
+   if(review) connect(to,from,true);
+ }
+}
+toggle.onclick=()=>{
+ const hidden=map.classList.toggle('hide');
+ toggle.setAttribute('aria-pressed',String(!hidden));
+ toggle.textContent=hidden?'수정 경로 보기':'수정 경로 숨기기';
+};
+new ResizeObserver(draw).observe(map);
+window.addEventListener('beforeprint',draw);
+draw();
+</script>
+</html>
